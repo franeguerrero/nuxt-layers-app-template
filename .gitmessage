@@ -1,0 +1,27 @@
+# <type>(<scope>): <subject>
+#
+# Ejemplo: feat(auth): implementar login con OAuth
+#
+# --- Cuerpo del commit (opcional) ---
+#
+# - Cambio 1
+# - Cambio 2
+# - Cambio 3
+#
+# --- Tipos válidos ---
+# feat:     Nueva funcionalidad
+# fix:      Corrección de bug
+# docs:     Documentación
+# style:    Formato (sin cambios de código)
+# refactor: Refactorización
+# test:     Tests
+# chore:    Mantenimiento
+# perf:     Mejora de rendimiento
+# ci:       CI/CD
+# build:    Sistema de build
+#
+# --- Reglas ---
+# - Subject: imperativo, minúsculas, sin punto final, max 50 chars
+# - Scope: componente/módulo afectado (opcional)
+# - Body: explicar QUÉ y POR QUÉ, no CÓMO
+#

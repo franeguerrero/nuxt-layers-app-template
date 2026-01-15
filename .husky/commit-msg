@@ -1,0 +1,57 @@
+#!/bin/sh
+
+# =============================================================================
+# Commit Message Hook
+# =============================================================================
+# Valida el formato del mensaje de commit
+# Formato esperado: <type>(<scope>): <subject>
+# Tipos válidos: feat, fix, docs, style, refactor, test, chore, perf, ci, build
+# =============================================================================
+
+commit_msg_file=$1
+commit_msg=$(cat "$commit_msg_file")
+
+# Patrón para validar el mensaje de commit
+# Permite: feat(auth): add login, fix: typo, chore: update deps
+pattern="^(feat|fix|docs|style|refactor|test|chore|perf|ci|build)(\([a-z0-9-]+\))?: .{1,100}$"
+
+# Permitir mensajes de merge y revert
+if echo "$commit_msg" | grep -qE "^(Merge|Revert|🤖)"; then
+  exit 0
+fi
+
+# Validar el mensaje
+if ! echo "$commit_msg" | head -1 | grep -qE "$pattern"; then
+  echo ""
+  echo "❌ =============================================="
+  echo "   FORMATO DE COMMIT INVÁLIDO"
+  echo "   =============================================="
+  echo ""
+  echo "   Tu mensaje: $commit_msg"
+  echo ""
+  echo "   Formato esperado: <type>(<scope>): <subject>"
+  echo ""
+  echo "   Tipos válidos:"
+  echo "   - feat:     Nueva funcionalidad"
+  echo "   - fix:      Corrección de bug"
+  echo "   - docs:     Solo documentación"
+  echo "   - style:    Cambios de formato (espacios, comas, etc)"
+  echo "   - refactor: Código que no agrega feature ni arregla bug"
+  echo "   - test:     Agregar o corregir tests"
+  echo "   - chore:    Tareas de mantenimiento"
+  echo "   - perf:     Mejora de rendimiento"
+  echo "   - ci:       Cambios en CI/CD"
+  echo "   - build:    Cambios en sistema de build"
+  echo ""
+  echo "   Ejemplos:"
+  echo "   - feat(auth): add login functionality"
+  echo "   - fix(cart): resolve item count issue"
+  echo "   - docs: update README"
+  echo "   - chore: update dependencies"
+  echo ""
+  echo "❌ =============================================="
+  echo ""
+  exit 1
+fi
+
+echo "✅ Commit message format is valid"

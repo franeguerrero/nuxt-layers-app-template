@@ -1,0 +1,49 @@
+#!/bin/sh
+
+# =============================================================================
+# Pre-push Hook - Branch Protection
+# =============================================================================
+# Protege las ramas main, staging y develop de pushes directos
+# Solo permite pushes a través de Pull Requests
+# =============================================================================
+
+# Obtener la rama actual
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+
+# Ramas protegidas
+protected_branches="main staging develop"
+
+# Verificar si la rama actual está protegida
+for branch in $protected_branches; do
+  if [ "$current_branch" = "$branch" ]; then
+    echo ""
+    echo "🚫 =============================================="
+    echo "   PUSH DIRECTO NO PERMITIDO"
+    echo "   =============================================="
+    echo ""
+    echo "   La rama '$current_branch' está protegida."
+    echo ""
+    echo "   Para hacer cambios en esta rama:"
+    echo "   1. Crea una rama feature: git checkout -b feature/mi-cambio"
+    echo "   2. Haz tus cambios y commits"
+    echo "   3. Push a tu rama: git push -u origin feature/mi-cambio"
+    echo "   4. Crea un Pull Request en GitHub"
+    echo ""
+    echo "   Si REALMENTE necesitas hacer push directo (no recomendado):"
+    echo "   git push --no-verify"
+    echo ""
+    echo "🚫 =============================================="
+    echo ""
+    exit 1
+  fi
+done
+
+# Si no es una rama protegida, ejecutar tests antes de push
+echo "🧪 Running tests before push..."
+pnpm run test:unit --run
+if [ $? -ne 0 ]; then
+  echo "❌ Tests failed. Please fix the failing tests before pushing."
+  exit 1
+fi
+
+echo "✅ Pre-push checks passed!"
